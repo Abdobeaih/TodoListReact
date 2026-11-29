@@ -126,8 +126,7 @@ describe("TaskDashboard", () => {
         await user.clear(title);
         await user.type(title, "Half-typed title");
 
-        // The relative-date ticker re-renders the dashboard under the open dialog.
-        // Typing must survive that.
+        // The relative-date ticker re-renders the dashboard under the open dialog
         await act(async () => {
             vi.advanceTimersByTime(60_000);
         });
@@ -149,8 +148,7 @@ describe("TaskDashboard", () => {
 
         await user.click(within(dialog).getByRole("button", { name: "Cancel" }));
 
-        // The modal restores the background to the accessibility tree on close,
-        // so wait for that before reaching for a background control.
+        // The modal restores the background to the accessibility tree on close
         const editSecond = await screen.findByRole("button", { name: 'Edit "Second task"' });
         await user.click(editSecond);
 

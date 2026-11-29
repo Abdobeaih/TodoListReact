@@ -5,7 +5,7 @@ import { FeedbackProvider } from "../components/FeedbackProvider";
 import { TaskProvider } from "../store/TaskProvider";
 import { TaskDashboard } from "../components/TaskDashboard";
 
-/** Renders the dashboard inside the same provider stack the real app uses. */
+// Renders the dashboard inside the same provider stack the real app uses
 export function renderDashboard(options?: RenderOptions): ReturnType<typeof render> {
     function Wrapper({ children }: { children: ReactNode }) {
         return (
@@ -18,12 +18,7 @@ export function renderDashboard(options?: RenderOptions): ReturnType<typeof rend
     return render(<TaskDashboard />, { ...options, wrapper: Wrapper });
 }
 
-/**
- * MUI tooltips render a popper under the pointer, which trips user-event's
- * pointer-events guard on rapid repeat clicks even though the click lands fine.
- * Note: `delay: null` is tempting here but starves React's render flush and makes
- * the suite an order of magnitude slower.
- */
+// MUI tooltips render a popper under the pointer
 export function setupUser() {
     return userEvent.setup({ pointerEventsCheck: 0 });
 }

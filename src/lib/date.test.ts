@@ -133,7 +133,7 @@ describe("todayISO and formatFullDate", () => {
     });
 
     it("spells out a full date, and copes with null", () => {
-        // The machine locale decides the numerals, so compare against the same locale.
+        // The machine locale decides the numerals, so compare against the same locale
         const locale = new Intl.DateTimeFormat().resolvedOptions().locale;
         const year = new Intl.DateTimeFormat(locale, { year: "numeric" }).format(
             new Date(2026, 8, 26),

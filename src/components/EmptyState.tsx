@@ -10,10 +10,7 @@ interface EmptyStateProps {
     action?: ReactNode;
 }
 
-/**
- * Left-aligned and compact. A first-run screen is a sentence, not a poster, so the icon
- * sits inline with the copy instead of floating above it in a decorative box.
- */
+// Left-aligned and compact
 export function EmptyState({ icon, title, description, action }: EmptyStateProps) {
     return (
         <Stack

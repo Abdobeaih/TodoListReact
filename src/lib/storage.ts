@@ -17,7 +17,7 @@ interface PersistedPayload {
     tasks: unknown[];
 }
 
-/** Falls back to an in-memory map when localStorage is unavailable (private mode, quota, SSR). */
+// Falls back to an in-memory map when localStorage is unavailable (private mode, quota
 const memoryFallback = new Map<string, string>();
 
 function readRaw(key: string): string | null {
@@ -71,10 +71,7 @@ function asTimestamp(value: unknown, fallback: string): string {
     return typeof value === "string" && value.length > 0 ? value : fallback;
 }
 
-/**
- * Coerces arbitrary stored JSON into a valid Task, or null when it is unusable.
- * Corrupt entries are dropped instead of crashing the app on boot.
- */
+// Coerces arbitrary stored JSON into a valid Task, or null when it is unusable
 export function normalizeTask(raw: unknown, fallbackTimestamp: string): Task | null {
     if (!isRecord(raw)) return null;
 
@@ -99,7 +96,7 @@ export function normalizeTask(raw: unknown, fallbackTimestamp: string): Task | n
     };
 }
 
-/** Converts the pre-1.0 `{ id, title, details, Incomplete }` records into Tasks. */
+// Converts the pre-1.0 { id, title, details, Incomplete } records into Tasks
 function migrateLegacyTodos(raw: unknown, fallbackTimestamp: string): Task[] {
     if (!Array.isArray(raw)) return [];
     return raw
@@ -125,7 +122,7 @@ function readPersisted(key: string): unknown {
     try {
         return JSON.parse(raw) as unknown;
     } catch {
-        // Corrupt payload: drop it rather than trapping the user in a broken state.
+        // Corrupt payload: drop it rather than trapping the user in a broken state
         removeRaw(key);
         return null;
     }
@@ -136,7 +133,7 @@ export function saveTasks(tasks: Task[]): void {
     try {
         writeRaw(STORAGE_KEY, JSON.stringify(payload));
     } catch {
-        // Quota exceeded: the in-session state stays correct even if the write is lost.
+        // Quota exceeded: the in-session state stays correct even if the write is lost
     }
 }
 
@@ -144,10 +141,7 @@ export function clearStoredTasks(): void {
     removeRaw(STORAGE_KEY);
 }
 
-/**
- * Reads persisted tasks, upgrading legacy data on the way. Returns null when the user
- * has never saved anything, which lets the caller treat a first run as a clean slate.
- */
+// Reads persisted tasks, upgrading legacy data on the way
 export function loadTasks(): Task[] | null {
     const fallbackTimestamp = new Date().toISOString();
 

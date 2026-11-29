@@ -20,7 +20,7 @@ interface CountLinkProps {
     onClick: () => void;
 }
 
-/** A count that doubles as a filter, so the summary never becomes a read-only dashboard. */
+// A count that doubles as a filter, so the summary never becomes a read-only dashboard
 function CountLink({ label, value, color, active, onClick }: CountLinkProps) {
     return (
         <Box
@@ -47,10 +47,7 @@ function CountLink({ label, value, color, active, onClick }: CountLinkProps) {
     );
 }
 
-/**
- * A single line of context plus a hairline progress bar. Deliberately not a row of tiles:
- * the numbers people act on (overdue, due today) are the only ones given any emphasis.
- */
+// A single line of context plus a hairline progress bar
 export function ProgressSummary({
     stats,
     overdueActive,

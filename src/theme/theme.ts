@@ -17,7 +17,7 @@ export const FONT_HEADING = [
     "sans-serif",
 ].join(", ");
 
-/** UI and body copy use the platform stack: it is denser and more legible at small sizes. */
+// UI and body copy use the platform stack: it is denser and more legible at small sizes
 export const FONT_BODY = [
     "-apple-system",
     "BlinkMacSystemFont",
@@ -38,8 +38,7 @@ export const MODE_STORAGE_KEY = "taskflow.colorMode";
 
 export const theme = createTheme({
     cssVariables: {
-        // The default "media" selector makes the manual light/dark toggle a no-op.
-        // Using a data attribute also lets index.html pre-apply the scheme to avoid a flash.
+        // The default "media" selector makes the manual light/dark toggle a no-op
         colorSchemeSelector: "data-mui-color-scheme",
     },
     colorSchemes: {

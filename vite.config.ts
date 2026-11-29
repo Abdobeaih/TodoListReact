@@ -10,7 +10,7 @@ export default defineConfig({
     build: {
         rollupOptions: {
             output: {
-                // Split vendor code so app updates do not invalidate the framework cache.
+                // Split vendor code so app updates do not invalidate the framework cache
                 manualChunks(id) {
                     if (!id.includes("node_modules")) return undefined;
                     if (/node_modules[\\/](@mui|@emotion)[\\/]/.test(id)) return "mui";
@@ -27,8 +27,7 @@ export default defineConfig({
         setupFiles: ["./src/test/setup.ts"],
         css: false,
         restoreMocks: true,
-        // MUI dialogs and transitions are slow under jsdom, and v8 coverage makes
-        // every render more expensive, so the 5s default is far too tight.
+        // MUI dialogs and transitions are slow under jsdom
         testTimeout: 30_000,
         coverage: {
             provider: "v8",

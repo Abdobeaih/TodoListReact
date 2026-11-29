@@ -14,7 +14,7 @@ import { EmptyState } from "./EmptyState";
 import { TaskItem } from "./TaskItem";
 
 interface TaskListProps {
-    /** Visible tasks in sort order; used for the flat fallback and the result count. */
+    // Visible tasks in sort order; used for the flat fallback and the result count
     tasks: Task[];
     groups: DueGroup[];
     grouped: boolean;
@@ -49,8 +49,7 @@ export function TaskList({
     onCreateFirst,
     onClearCompleted,
 }: TaskListProps) {
-    // Expanded by default: collapsing finished work is a personal choice, and forcing it
-    // would make an undone delete look like the task had vanished for good.
+    // Expanded by default: collapsing finished work is a personal choice
     const [completedOpen, setCompletedOpen] = useState(true);
     const hasCompleted = tasks.some((task) => task.status === "done");
 
@@ -188,7 +187,7 @@ function GroupHeader({ group, collapsible, expanded, onToggle }: GroupHeaderProp
             alignItems="center"
             spacing={0.75}
             sx={{
-                // Sticks directly beneath the app bar so the section stays in view while scrolling.
+                // Sticks directly beneath the app bar so the section stays in view while scrolling
                 position: "sticky",
                 top: APP_BAR_HEIGHT,
                 zIndex: 1,

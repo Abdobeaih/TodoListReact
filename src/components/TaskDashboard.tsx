@@ -82,7 +82,7 @@ export function TaskDashboard() {
         [addTask, updateTask, notify],
     );
 
-    // The leading circle is a two-state control: finishing is one click, unfinishing is one click.
+    // The leading circle is a two-state control: finishing is one click
     const handleToggleComplete = useCallback(
         (task: Task) => updateTask(task.id, { status: task.status === "done" ? "todo" : "done" }),
         [updateTask],
@@ -133,7 +133,7 @@ export function TaskDashboard() {
         setDeleteTarget(null);
     }, [deleteTarget, removeTasks]);
 
-    // Every removal surfaces an undo affordance, including bulk "clear completed".
+    // Every removal surfaces an undo affordance, including bulk "clear completed"
     const handledUndo = useRef<PendingUndo | null>(null);
     useEffect(() => {
         if (!pendingUndo || pendingUndo === handledUndo.current) return;
@@ -144,8 +144,7 @@ export function TaskDashboard() {
         });
     }, [pendingUndo, notify, undoLastRemoval]);
 
-    // Power-user shortcuts: N for a new task, / to jump to search. Advertised in the
-    // "New task" tooltip rather than a permanent footer legend.
+    // Power-user shortcuts: N for a new task, / to jump to search
     useEffect(() => {
         function onKeyDown(event: KeyboardEvent) {
             if (isTypingTarget(event.target) || event.metaKey || event.ctrlKey || event.altKey)

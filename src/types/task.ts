@@ -10,7 +10,7 @@ export interface Task {
     notes: string;
     status: TaskStatus;
     priority: TaskPriority;
-    /** Local calendar date as `YYYY-MM-DD`, or null when the task has no deadline. */
+    // Local calendar date as YYYY-MM-DD, or null when the task has no deadline
     dueDate: string | null;
     /** Free-form bucket. An empty string means the task lives in the Inbox. */
     project: string;
@@ -20,7 +20,7 @@ export interface Task {
     completedAt: string | null;
 }
 
-/** The user-editable shape of a task. Everything else is managed by the app. */
+// The user-editable shape of a task
 export type TaskDraft = Pick<
     Task,
     "title" | "notes" | "status" | "priority" | "dueDate" | "project" | "tags"

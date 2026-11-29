@@ -1,6 +1,6 @@
 const MS_PER_DAY = 86_400_000;
 
-/** Formats a Date as a local `YYYY-MM-DD` string (never UTC-shifted). */
+// Formats a Date as a local YYYY-MM-DD string (never UTC-shifted)
 export function toISODate(date: Date): string {
     const year = date.getFullYear();
     const month = `${date.getMonth() + 1}`.padStart(2, "0");
@@ -12,7 +12,7 @@ export function todayISO(now: Date = new Date()): string {
     return toISODate(now);
 }
 
-/** Parses `YYYY-MM-DD` into local midnight, or null when the input is unusable. */
+// Parses YYYY-MM-DD into local midnight, or null when the input is unusable
 export function parseISODate(value: string | null | undefined): Date | null {
     if (!value) return null;
     const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
@@ -29,7 +29,7 @@ export function addDays(date: Date, days: number): Date {
     return next;
 }
 
-/** Whole calendar days from today to `iso`. Negative means the date is in the past. */
+// Whole calendar days from today to iso
 export function daysUntil(iso: string, now: Date = new Date()): number {
     const target = parseISODate(iso);
     if (!target) return Number.NaN;
@@ -52,7 +52,7 @@ const dayFormatter = new Intl.DateTimeFormat(undefined, {
     day: "numeric",
 });
 
-/** Human-friendly due date copy: "Overdue by 3 days", "Today", "Tomorrow", "Fri, Sep 12". */
+// Human-friendly due date copy: "Overdue by 3 days", "Today", "Tomorrow", "Fri, Sep 12"
 export function describeDueDate(iso: string | null, now: Date = new Date()): DueDisplay {
     if (!iso) return { label: "No due date", tone: "none", days: Number.NaN };
     const target = parseISODate(iso);
@@ -67,7 +67,7 @@ export function describeDueDate(iso: string | null, now: Date = new Date()): Due
     return { label: dayFormatter.format(target), tone: "later", days };
 }
 
-/** Full date for tooltips and aria labels, e.g. "Friday, September 12, 2026". */
+// Full date for tooltips and aria labels, e.g. "Friday, September 12, 2026"
 export function formatFullDate(iso: string | null): string {
     const target = parseISODate(iso);
     if (!target) return "No due date";

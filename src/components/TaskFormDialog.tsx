@@ -63,9 +63,7 @@ export function TaskFormDialog({
     const [titleError, setTitleError] = useState("");
     const wasOpen = useRef(false);
 
-    // Seed once per opening rather than on every render, so the form does not depend
-    // on the parent keeping `target` referentially stable. It is a plain state object
-    // today, but inlining it at the call site would silently wipe the user's typing.
+    // Seed once per opening rather than on every render
     useEffect(() => {
         if (open && !wasOpen.current) {
             setDraft(toDraft(target));
@@ -96,7 +94,7 @@ export function TaskFormDialog({
         );
     };
 
-    // Enter submits from single-line fields; the notes field keeps Enter for newlines.
+    // Enter submits from single-line fields; the notes field keeps Enter for newlines
     const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
         if (event.key !== "Enter") return;
         const element = event.target as HTMLElement;

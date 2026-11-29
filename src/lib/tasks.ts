@@ -2,7 +2,7 @@ import { DEFAULT_PROJECT, PRIORITY_META, type Task, type TaskDraft } from "../ty
 import type { SortOption, TaskFilters } from "../types/filters";
 import { daysUntil } from "./date";
 
-/** A task is overdue only while it is still open, so finished work never nags the user. */
+// A task is overdue only while it is still open, so finished work never nags the user
 export function isOverdue(task: Task, now: Date = new Date()): boolean {
     if (task.status === "done" || !task.dueDate) return false;
     return daysUntil(task.dueDate, now) < 0;
@@ -100,7 +100,7 @@ export interface DueGroup {
     tasks: Task[];
 }
 
-/** Bucket a single task for the grouped list. Finished work is never treated as urgent. */
+// Bucket a single task for the grouped list
 export function dueGroupFor(task: Task, now: Date = new Date()): DueGroupId {
     if (task.status === "done") return "completed";
     if (!task.dueDate) return "someday";
@@ -113,10 +113,7 @@ export function dueGroupFor(task: Task, now: Date = new Date()): DueGroupId {
     return days <= 7 ? "week" : "later";
 }
 
-/**
- * Splits an already-sorted list into due-date sections, preserving input order within
- * each section. Empty sections are dropped so the UI never renders a bare header.
- */
+// Splits an already-sorted list into due-date sections
 export function groupTasksByDue(tasks: Task[], now: Date = new Date()): DueGroup[] {
     const buckets = new Map<DueGroupId, Task[]>();
     for (const task of tasks) {
@@ -133,10 +130,7 @@ export function groupTasksByDue(tasks: Task[], now: Date = new Date()): DueGroup
     }));
 }
 
-/**
- * Grouping by due date is itself an ordering, so it only applies to the due-date sorts.
- * Any other sort falls back to a single flat list rather than pretending to be grouped.
- */
+// Grouping by due date is itself an ordering, so it only applies to the due-date sorts
 export function groupsByDue(sort: SortOption): boolean {
     return sort === "due-asc";
 }
@@ -197,7 +191,7 @@ export function collectTags(tasks: Task[]): string[] {
     return [...tags].sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }));
 }
 
-/** Normalizes free-text tags: trimmed, de-duplicated, lower case, no empty entries. */
+// Normalizes free-text tags: trimmed, de-duplicated, lower case, no empty entries
 export function normalizeTags(input: string[] | string): string[] {
     const raw = Array.isArray(input) ? input : input.split(",");
     const seen = new Set<string>();

@@ -27,7 +27,7 @@ export function makeDraft(overrides: Partial<TaskDraft> = {}): TaskDraft {
     return { ...EMPTY_DRAFT, ...overrides };
 }
 
-/** Writes tasks in the exact shape the app persists, so tests boot from known data. */
+// Writes tasks in the exact shape the app persists, so tests boot from known data
 export function seedTasks(tasks: Task[]): void {
     window.localStorage.setItem("taskflow.tasks", JSON.stringify({ version: 1, tasks }));
 }

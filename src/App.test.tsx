@@ -24,7 +24,7 @@ describe("App", () => {
 
         expect(await screen.findByText("No tasks yet")).toBeInTheDocument();
         expect(screen.getByRole("button", { name: "Add your first task" })).toBeInTheDocument();
-        // The progress summary has nothing to measure, so it stays out of the way.
+        // The progress summary has nothing to measure, so it stays out of the way
         expect(screen.queryByLabelText("Task completion")).not.toBeInTheDocument();
     });
 
@@ -67,8 +67,7 @@ describe("App", () => {
             expect(window.localStorage.getItem("taskflow.colorMode")).toBe("light");
         });
 
-        // Guards against a silent regression to the "media" selector, where the
-        // button keeps working while the page itself never changes.
+        // Guards against a silent regression to the "media" selector
         const warnings = consoleError.mock.calls
             .map((call) => String(call[0]))
             .filter((message) => message.includes("setMode"));
@@ -83,7 +82,7 @@ describe("App", () => {
             .map((node) => node.textContent ?? "")
             .join("\n");
 
-        // Light is the default on :root, dark is applied through the data attribute.
+        // Light is the default on :root, dark is applied through the data attribute
         expect(css).toMatch(/\[data-mui-color-scheme=["']?dark["']?\]/);
         expect(css).toMatch(/--mui-palette-background-default:\s*#0e1016/i);
         expect(css).toMatch(/--mui-palette-background-default:\s*#fafafb/i);

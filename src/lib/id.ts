@@ -1,9 +1,6 @@
 const HEX = "0123456789abcdef";
 
-/**
- * Collision-resistant id without pulling in a uuid polyfill.
- * Prefers the platform CSPRNG and degrades to Math.random only if it is missing.
- */
+// Collision-resistant id without pulling in a uuid polyfill
 export function createId(): string {
     const cryptoRef = globalThis.crypto;
     if (cryptoRef?.randomUUID) return cryptoRef.randomUUID();

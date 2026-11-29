@@ -10,7 +10,7 @@ export type TaskAction =
 
 const DRAFT_KEYS = ["title", "notes", "status", "priority", "dueDate", "project", "tags"] as const;
 
-/** Rebuilds a task from a partial update, dropping unknown or empty values. */
+// Rebuilds a task from a partial update, dropping unknown or empty values
 function applyChanges(task: Task, changes: Partial<TaskDraft>, now: string): Task {
     const next: Task = { ...task };
 
@@ -51,10 +51,7 @@ function applyChanges(task: Task, changes: Partial<TaskDraft>, now: string): Tas
     return next;
 }
 
-/**
- * Re-inserts restored tasks in chronological order so undo puts a task back where a
- * user expects it instead of dumping it at the end of the list.
- */
+// Re-inserts restored tasks in chronological order so undo puts a task back where a
 function insertChronologically(existing: Task[], incoming: Task[]): Task[] {
     if (incoming.length === 0) return existing;
     return [...existing, ...incoming].sort((a, b) => a.createdAt.localeCompare(b.createdAt));

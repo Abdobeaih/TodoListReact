@@ -64,8 +64,7 @@ export function TaskItem({
     const due = describeDueDate(task.dueDate);
     const priorityColor = PRIORITY_COLORS[task.priority];
 
-    // Colour is reserved for the two facts a user must act on: overdue, and due today.
-    // Completed work never nags, even when it was finished after the deadline.
+    // Colour is reserved for the two facts a user must act on: overdue, and due today
     const dueColor = isDone
         ? null
         : due.tone === "overdue"
@@ -244,7 +243,7 @@ export function TaskItem({
                     flexShrink: 0,
                     display: "flex",
                     gap: 0.25,
-                    // Quiet by default on pointer devices; always visible where there is no hover.
+                    // Quiet by default on pointer devices; always visible where there is no hover
                     opacity: { xs: 1, sm: 0 },
                     transition: "opacity 120ms ease",
                     "@media (hover: none)": { opacity: 1 },
@@ -365,10 +364,7 @@ interface CompleteToggleProps {
     onToggle: (task: Task) => void;
 }
 
-/**
- * A round two-state control rather than a three-way status cycle: completing a task is the
- * one action people perform hundreds of times, and it should never be a mis-click.
- */
+// A round two-state control rather than a three-way status cycle
 function CompleteToggle({ task, isDone, isDoing, onToggle }: CompleteToggleProps) {
     const label = isDone
         ? `Mark "${task.title}" as not completed`

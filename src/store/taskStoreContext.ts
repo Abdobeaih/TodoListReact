@@ -2,7 +2,7 @@ import { createContext, useContext } from "react";
 import type { Task, TaskDraft } from "../types/task";
 
 export interface PendingUndo {
-    /** Tasks captured before the removal, replayed by `undoLastRemoval`. */
+    // Tasks captured before the removal, replayed by undoLastRemoval
     tasks: Task[];
     count: number;
     label: string;
