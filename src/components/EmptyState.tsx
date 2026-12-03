@@ -27,7 +27,7 @@ export function EmptyState({ icon, title, description, action }: EmptyStateProps
                 {icon}
             </Box>
             <Box sx={{ minWidth: 0 }}>
-                <Typography variant="subtitle1">{title}</Typography>
+                <Typography variant="subtitle1" component="div">{title}</Typography>
                 <Typography variant="body2" color="text.secondary" sx={{ mt: 0.25 }}>
                     {description}
                 </Typography>
