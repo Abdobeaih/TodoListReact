@@ -64,7 +64,7 @@ export function FilterPanel({ filters, onChange }: FilterPanelProps) {
                 justifyContent="space-between"
                 sx={{ mb: 2 }}
             >
-                <Typography variant="subtitle1">Filters</Typography>
+                <Typography variant="subtitle1" component="div">Filters</Typography>
                 <Button
                     size="small"
                     color="inherit"
